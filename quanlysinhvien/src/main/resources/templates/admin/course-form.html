@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: header}"></head>
+<body class="bg-light">
+    <div th:replace="~{layout :: navbar}"></div>
+
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h4 th:text="${course.id == null ? 'Add New Course' : 'Edit Course'}">Course Form</h4>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/admin/courses/save}" th:object="${course}" method="post">
+                            <input type="hidden" th:field="*{id}">
+                            <div class="mb-3">
+                                <label class="form-label">Course Name</label>
+                                <input type="text" th:field="*{name}" class="form-control" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Credits</label>
+                                    <input type="number" th:field="*{credits}" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Lecturer</label>
+                                    <input type="text" th:field="*{lecturer}" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Image URL</label>
+                                <input type="text" th:field="*{image}" class="form-control" placeholder="https://example.com/image.jpg">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Category</label>
+                                <select th:field="*{category.id}" class="form-select" required>
+                                    <option th:each="cat : ${categories}" 
+                                            th:value="${cat.id}" 
+                                            th:text="${cat.name}"></option>
+                                </select>
+                            </div>
+                            <div class="d-flex justify-content-end">
+                                <a th:href="@{/admin/courses}" class="btn btn-secondary me-2">Cancel</a>
+                                <button type="submit" class="btn btn-primary">Save Course</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

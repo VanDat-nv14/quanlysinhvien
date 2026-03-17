@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: header}"></head>
+<body class="bg-light">
+    <div th:replace="~{layout :: navbar}"></div>
+
+    <div class="container py-4">
+        <h2 class="mb-4 text-center">Available Courses</h2>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col" th:each="course : ${courses}">
+                <div class="card h-100 shadow-sm">
+                    <img th:src="${course.image != null AND course.image != '' ? course.image : 'https://via.placeholder.com/300x200'}" 
+                         class="card-img-top" alt="Course Image" style="height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${course.name}">Course Name</h5>
+                        <p class="card-text mb-1"><strong>Credits:</strong> <span th:text="${course.credits}">0</span></p>
+                        <p class="card-text"><strong>Lecturer:</strong> <span th:text="${course.lecturer}">Lecturer</span></p>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
+                        <span class="badge bg-info text-dark" th:text="${course.category?.name}">Category</span>
+                        <div sec:authorize="hasAuthority('STUDENT')">
+                            <form th:action="@{/enroll/add}" method="post">
+                                <input type="hidden" name="courseId" th:value="${course.id}">
+                                <button type="submit" class="btn btn-primary btn-sm">Enroll</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav th:if="${totalPages > 0}" class="mt-5">
+            <ul class="pagination justify-content-center">
+                <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                    <a class="page-link" th:href="@{/home(page=${currentPage - 1}, name=${name})}">Previous</a>
+                </li>
+                <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}" 
+                    th:classappend="${currentPage == i} ? 'active'">
+                    <a class="page-link" th:href="@{/home(page=${i}, name=${name})}" th:text="${i + 1}">1</a>
+                </li>
+                <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+                    <a class="page-link" th:href="@{/home(page=${currentPage + 1}, name=${name})}">Next</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div th:if="${#lists.isEmpty(courses)}" class="text-center mt-5">
+            <h3>No courses found.</h3>
+        </div>
+    </div>
+</body>
+</html>

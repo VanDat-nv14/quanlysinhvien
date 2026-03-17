@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: header}"></head>
+<body class="bg-light">
+    <div th:replace="~{layout :: navbar}"></div>
+
+    <div class="container py-4">
+        <h2 class="mb-4">My Enrolled Courses</h2>
+
+        <div th:if="${#lists.isEmpty(enrollments)}" class="card shadow-sm text-center py-5">
+            <div class="card-body">
+                <h3>You haven't enrolled in any courses yet.</h3>
+                <a th:href="@{/home}" class="btn btn-primary mt-3">Browse Courses</a>
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4" th:if="${not #lists.isEmpty(enrollments)}">
+            <div class="col" th:each="enroll : ${enrollments}">
+                <div class="card h-100 shadow-sm border-success">
+                    <img th:src="${enroll.course.image != null AND enroll.course.image != '' ? enroll.course.image : 'https://via.placeholder.com/300x200'}" 
+                         class="card-img-top" alt="Course Image" style="height: 180px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${enroll.course.name}">Course Name</h5>
+                        <p class="card-text mb-1"><strong>Credits:</strong> <span th:text="${enroll.course.credits}">0</span></p>
+                        <p class="card-text mb-1"><strong>Lecturer:</strong> <span th:text="${enroll.course.lecturer}">Lecturer</span></p>
+                        <p class="card-text text-muted small"><strong>Enrolled on:</strong> <span th:text="${enroll.enroll_date}">Date</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
